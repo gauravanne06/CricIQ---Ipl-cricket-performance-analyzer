@@ -1,0 +1,353 @@
+
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>IPL Overview Dashboard</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0d1117;font-family:-apple-system,"Segoe UI",system-ui,sans-serif;color:#e6edf3;font-size:14px;line-height:1.5}
+.page{max-width:1200px;margin:0 auto;padding:24px 20px}
+/* header */
+.hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;border-bottom:2px solid #7c3aed;padding-bottom:16px}
+.hdr-left h1{font-size:26px;font-weight:800;letter-spacing:.5px}
+.hdr-left h1 span.ipl{color:#f97316}.hdr-left h1 span.txt{color:#c4b5fd}
+.hdr-left p{color:#8b949e;font-size:12px;margin-top:4px}
+.badge{background:#1e1b4b;border:1px solid #7c3aed;color:#c4b5fd;padding:4px 12px;border-radius:20px;font-size:11px;font-weight:600}
+/* KPI row */
+.kpi-row{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-bottom:24px}
+.kpi{background:#161b22;border:1px solid #21262d;border-radius:10px;padding:14px 12px;text-align:center;position:relative;overflow:hidden}
+.kpi::before{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+.kpi.orange::before{background:#f97316}
+.kpi.purple::before{background:#7c3aed}
+.kpi.blue::before{background:#3b82f6}
+.kpi.green::before{background:#10b981}
+.kpi.red::before{background:#ef4444}
+.kpi.cyan::before{background:#06b6d4}
+.kpi-val{font-size:22px;font-weight:800;color:#f0f6fc}
+.kpi-lbl{font-size:10px;color:#8b949e;text-transform:uppercase;letter-spacing:.5px;margin-top:4px}
+.kpi-icon{font-size:20px;margin-bottom:4px}
+/* grid layouts */
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.grid-3{display:grid;grid-template-columns:2fr 1fr 1fr;gap:16px;margin-bottom:16px}
+.grid-21{display:grid;grid-template-columns:2fr 1fr;gap:16px;margin-bottom:16px}
+/* chart card */
+.card{background:#161b22;border:1px solid #21262d;border-radius:10px;padding:18px 16px}
+.card-title{font-size:13px;font-weight:700;color:#c4b5fd;margin-bottom:4px;display:flex;align-items:center;gap:6px}
+.card-sub{font-size:10px;color:#8b949e;margin-bottom:14px}
+/* bar chart */
+.bar-h{display:flex;flex-direction:column;gap:6px}
+.bar-row{display:flex;align-items:center;gap:8px}
+.bar-label{width:200px;font-size:11px;color:#c9d1d9;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex-shrink:0}
+.bar-label-sm{width:100px;font-size:11px;color:#c9d1d9;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex-shrink:0}
+.bar-track{flex:1;background:#21262d;border-radius:4px;height:18px;position:relative;overflow:hidden}
+.bar-fill{height:100%;border-radius:4px;transition:width .3s ease;display:flex;align-items:center;justify-content:flex-end;padding-right:6px}
+.bar-num{font-size:10px;font-weight:700;color:#fff}
+/* column chart SVG */
+.chart-svg{width:100%;overflow:visible}
+/* donut */
+.donut-wrap{display:flex;align-items:center;gap:16px}
+.donut-svg{flex-shrink:0}
+.legend{display:flex;flex-direction:column;gap:6px}
+.leg-item{display:flex;align-items:center;gap:6px;font-size:11px;color:#c9d1d9}
+.leg-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+/* filter bar */
+.filter-bar{background:#161b22;border:1px solid #21262d;border-radius:8px;padding:10px 16px;margin-bottom:16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.filter-label{font-size:11px;color:#8b949e;font-weight:600;text-transform:uppercase;letter-spacing:.5px}
+.filter-btn{background:#21262d;border:1px solid #30363d;color:#c9d1d9;padding:4px 10px;border-radius:6px;font-size:11px;cursor:pointer}
+.filter-btn.active{background:#7c3aed;border-color:#7c3aed;color:#fff}
+/* line chart */
+.insight{background:#0d1117;border-left:3px solid #f97316;padding:8px 10px;border-radius:0 6px 6px 0;margin-top:12px;font-size:11px;color:#8b949e}
+.insight strong{color:#f97316}
+</style>
+</head>
+<body>
+<div class="page">
+
+  
+  <div class="hdr">
+    <div class="hdr-left">
+      <h1>🏏 <span class="ipl">IPL</span> <span class="txt">Overview Dashboard</span></h1>
+      <p>Indian Premier League · 2008–2026 · All data from IPL_Transformed_Data · Super Overs excluded from scoring stats</p>
+    </div>
+    <span class="badge">Dashboard 1 of 4</span>
+  </div>
+
+  
+  <div class="kpi-row">
+    <div class="kpi orange"><div class="kpi-icon">🏆</div><div class="kpi-val">1,243</div><div class="kpi-lbl">Total Matches</div></div>
+    <div class="kpi purple"><div class="kpi-icon">📅</div><div class="kpi-val">19</div><div class="kpi-lbl">IPL Seasons</div></div>
+    <div class="kpi blue"><div class="kpi-icon">👥</div><div class="kpi-val">15</div><div class="kpi-lbl">Franchises</div></div>
+    <div class="kpi green"><div class="kpi-icon">6️⃣</div><div class="kpi-val">15,763</div><div class="kpi-lbl">Total Sixes</div></div>
+    <div class="kpi red"><div class="kpi-icon">4️⃣</div><div class="kpi-val">34,420</div><div class="kpi-lbl">Total Fours</div></div>
+    <div class="kpi cyan"><div class="kpi-icon">🎯</div><div class="kpi-val">13,460</div><div class="kpi-lbl">Total Wickets</div></div>
+  </div>
+
+  
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title">📊 Total Runs Per Season</div>
+      <div class="card-sub">Combined runs by both teams · excludes Super Overs</div>
+      <svg class="chart-svg" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          
+            <stop offset="0%"></stop>
+            <stop offset="100%"></stop>
+          
+          
+            <stop offset="0%"></stop>
+            <stop offset="100%"></stop>
+          
+        </defs>
+        
+        <line x1="40" y1="10" x2="40" y2="170" stroke="#21262d" stroke-width="1"></line>
+        <line x1="40" y1="170" x2="535" y2="170" stroke="#21262d" stroke-width="1"></line>
+        <line x1="40" y1="130" x2="535" y2="130" stroke="#21262d" stroke-width=".5"></line>
+        <line x1="40" y1="90" x2="535" y2="90" stroke="#21262d" stroke-width=".5"></line>
+        <line x1="40" y1="50" x2="535" y2="50" stroke="#21262d" stroke-width=".5"></line>
+        <text x="34" y="173" fill="#8b949e" font-size="8" text-anchor="end">0</text>
+        <text x="34" y="133" fill="#8b949e" font-size="8" text-anchor="end">10K</text>
+        <text x="34" y="93" fill="#8b949e" font-size="8" text-anchor="end">20K</text>
+        <text x="34" y="53" fill="#8b949e" font-size="8" text-anchor="end">27K</text>
+        
+        
+        
+        <rect x="44" y="65" width="22" height="105" fill="url(#barGrad)" rx="2"></rect><text x="55" y="183" fill="#8b949e" font-size="7" text-anchor="middle">08</text>
+        <rect x="70" y="75" width="22" height="95" fill="url(#barGrad)" rx="2"></rect><text x="81" y="183" fill="#8b949e" font-size="7" text-anchor="middle">09</text>
+        <rect x="96" y="60" width="22" height="110" fill="url(#barGrad)" rx="2"></rect><text x="107" y="183" fill="#8b949e" font-size="7" text-anchor="middle">10</text>
+        <rect x="122" y="47" width="22" height="123" fill="url(#barGrad)" rx="2"></rect><text x="133" y="183" fill="#8b949e" font-size="7" text-anchor="middle">11</text>
+        <rect x="148" y="39" width="22" height="131" fill="url(#barGrad)" rx="2"></rect><text x="159" y="183" fill="#8b949e" font-size="7" text-anchor="middle">12</text>
+        <rect x="174" y="39" width="22" height="131" fill="url(#barGrad)" rx="2"></rect><text x="185" y="183" fill="#8b949e" font-size="7" text-anchor="middle">13</text>
+        <rect x="200" y="60" width="22" height="110" fill="url(#barGrad)" rx="2"></rect><text x="211" y="183" fill="#8b949e" font-size="7" text-anchor="middle">14</text>
+        <rect x="226" y="63" width="22" height="107" fill="url(#barGrad)" rx="2"></rect><text x="237" y="183" fill="#8b949e" font-size="7" text-anchor="middle">15</text>
+        <rect x="252" y="60" width="22" height="110" fill="url(#barGrad)" rx="2"></rect><text x="263" y="183" fill="#8b949e" font-size="7" text-anchor="middle">16</text>
+        <rect x="278" y="61" width="22" height="109" fill="url(#barGrad)" rx="2"></rect><text x="289" y="183" fill="#8b949e" font-size="7" text-anchor="middle">17</text>
+        <rect x="304" y="54" width="22" height="116" fill="url(#barGrad)" rx="2"></rect><text x="315" y="183" fill="#8b949e" font-size="7" text-anchor="middle">18</text>
+        <rect x="330" y="57" width="22" height="113" fill="url(#barGrad)" rx="2"></rect><text x="341" y="183" fill="#8b949e" font-size="7" text-anchor="middle">19</text>
+        <rect x="356" y="57" width="22" height="113" fill="url(#barGrad)" rx="2"></rect><text x="367" y="183" fill="#8b949e" font-size="7" text-anchor="middle">20</text>
+        <rect x="382" y="62" width="22" height="108" fill="url(#barGrad)" rx="2"></rect><text x="393" y="183" fill="#8b949e" font-size="7" text-anchor="middle">21</text>
+        <rect x="408" y="28" width="22" height="142" fill="url(#barGrad2)" rx="2"></rect><text x="419" y="183" fill="#f97316" font-size="7" text-anchor="middle" font-weight="bold">22</text>
+        <rect x="434" y="20" width="22" height="150" fill="url(#barGrad2)" rx="2"></rect><text x="445" y="183" fill="#f97316" font-size="7" text-anchor="middle" font-weight="bold">23</text>
+        <rect x="460" y="18" width="22" height="152" fill="url(#barGrad2)" rx="2"></rect><text x="471" y="183" fill="#f97316" font-size="7" text-anchor="middle" font-weight="bold">24</text>
+        <rect x="486" y="15" width="22" height="155" fill="url(#barGrad2)" rx="2"></rect><text x="497" y="183" fill="#f97316" font-size="7" text-anchor="middle" font-weight="bold">25</text>
+        <rect x="512" y="10" width="22" height="160" fill="url(#barGrad2)" rx="2"></rect><text x="523" y="183" fill="#f97316" font-size="7" text-anchor="middle" font-weight="bold">26</text>
+        <text x="440" y="8" fill="#f97316" font-size="8">▲ Modern era: 2022–2026 dominates</text>
+      </svg>
+      <div class="insight">📌 <strong>2026 recorded the most runs (27,450)</strong> — IPL run-scoring has been accelerating since 2022, driven by T20 power-hitting evolution</div>
+    </div>
+    <div class="card">
+      <div class="card-title">📈 Matches Per Season Trend</div>
+      <div class="card-sub">IPL expanded from 58 matches (2008) to 74 matches (2022+)</div>
+      <svg class="chart-svg" xmlns="http://www.w3.org/2000/svg">
+        
+        <line x1="30" y1="10" x2="30" y2="165" stroke="#21262d" stroke-width="1"></line>
+        <line x1="30" y1="165" x2="255" y2="165" stroke="#21262d" stroke-width="1"></line>
+        <line x1="30" y1="135" x2="255" y2="135" stroke="#21262d" stroke-width=".5"></line>
+        <line x1="30" y1="105" x2="255" y2="105" stroke="#21262d" stroke-width=".5"></line>
+        <line x1="30" y1="75" x2="255" y2="75" stroke="#21262d" stroke-width=".5"></line>
+        <text x="25" y="168" fill="#8b949e" font-size="7.5" text-anchor="end">55</text>
+        <text x="25" y="138" fill="#8b949e" font-size="7.5" text-anchor="end">60</text>
+        <text x="25" y="108" fill="#8b949e" font-size="7.5" text-anchor="end">65</text>
+        <text x="25" y="78" fill="#8b949e" font-size="7.5" text-anchor="end">74</text>
+        
+        
+        
+        
+        <polyline points="30,151 42,152 55,148 67,53 80,51 92,46 105,148 117,151 130,148 142,152 155,148 167,148 180,148 192,148 205,51 217,51 230,57 242,51 255,51" fill="none" stroke="#f97316" stroke-width="2.5" stroke-linejoin="round"></polyline>
+        
+        <polygon points="30,151 42,152 55,148 67,53 80,51 92,46 105,148 117,151 130,148 142,152 155,148 167,148 180,148 192,148 205,51 217,51 230,57 242,51 255,51 255,165 30,165" fill="#f97316" fill-opacity="0.1"></polygon>
+        
+        <circle cx="30" cy="151" r="3" fill="#f97316"></circle>
+        <circle cx="42" cy="152" r="3" fill="#f97316"></circle>
+        <circle cx="55" cy="148" r="3" fill="#f97316"></circle>
+        <circle cx="67" cy="53" r="4" fill="#7c3aed"></circle>
+        <circle cx="80" cy="51" r="3" fill="#f97316"></circle>
+        <circle cx="92" cy="46" r="4" fill="#7c3aed"></circle>
+        <circle cx="105" cy="148" r="3" fill="#f97316"></circle>
+        <circle cx="117" cy="151" r="3" fill="#f97316"></circle>
+        <circle cx="130" cy="148" r="3" fill="#f97316"></circle>
+        <circle cx="142" cy="152" r="3" fill="#f97316"></circle>
+        <circle cx="155" cy="148" r="3" fill="#f97316"></circle>
+        <circle cx="167" cy="148" r="3" fill="#f97316"></circle>
+        <circle cx="180" cy="148" r="3" fill="#f97316"></circle>
+        <circle cx="192" cy="148" r="3" fill="#f97316"></circle>
+        <circle cx="205" cy="51" r="4" fill="#7c3aed"></circle>
+        <circle cx="217" cy="51" r="3" fill="#f97316"></circle>
+        <circle cx="230" cy="57" r="3" fill="#f97316"></circle>
+        <circle cx="242" cy="51" r="3" fill="#f97316"></circle>
+        <circle cx="255" cy="51" r="3" fill="#f97316"></circle>
+        
+        <text x="30" y="178" fill="#8b949e" font-size="7" text-anchor="middle">08</text>
+        <text x="80" y="178" fill="#8b949e" font-size="7" text-anchor="middle">12</text>
+        <text x="130" y="178" fill="#8b949e" font-size="7" text-anchor="middle">16</text>
+        <text x="180" y="178" fill="#8b949e" font-size="7" text-anchor="middle">21</text>
+        <text x="230" y="178" fill="#8b949e" font-size="7" text-anchor="middle">25</text>
+        <text x="255" y="178" fill="#8b949e" font-size="7" text-anchor="middle">26</text>
+      </svg>
+      <div class="insight">📌 IPL expanded from 8 to 10 teams in 2022, increasing from <strong>60 to 74 matches per season</strong></div>
+    </div>
+  </div>
+
+  
+  <div class="grid-21">
+    <div class="card">
+      <div class="card-title">🏆 Teams with Most Match Wins — All-Time</div>
+      <div class="card-sub">Total match wins across all IPL seasons (franchise-normalised names)</div>
+      <div class="bar-h">
+        <div class="bar-row"><span class="bar-label">Mumbai Indians</span><div class="bar-track"><div class="bar-fill" style="width:100%;background:linear-gradient(90deg,#1e40af,#3b82f6)"><span class="bar-num">155</span></div></div></div>
+        <div class="bar-row"><span class="bar-label">Chennai Super Kings</span><div class="bar-track"><div class="bar-fill" style="width:95%;background:linear-gradient(90deg,#92400e,#f59e0b)"><span class="bar-num">148</span></div></div></div>
+        <div class="bar-row"><span class="bar-label">Royal Challengers Bengaluru</span><div class="bar-track"><div class="bar-fill" style="width:92%;background:linear-gradient(90deg,#7f1d1d,#ef4444)"><span class="bar-num">143</span></div></div></div>
+        <div class="bar-row"><span class="bar-label">Kolkata Knight Riders</span><div class="bar-track"><div class="bar-fill" style="width:90%;background:linear-gradient(90deg,#4c1d95,#7c3aed)"><span class="bar-num">140</span></div></div></div>
+        <div class="bar-row"><span class="bar-label">Punjab Kings</span><div class="bar-track"><div class="bar-fill" style="width:81%;background:linear-gradient(90deg,#701a75,#d946ef)"><span class="bar-num">126</span></div></div></div>
+        <div class="bar-row"><span class="bar-label">Delhi Capitals</span><div class="bar-track"><div class="bar-fill" style="width:81%;background:linear-gradient(90deg,#1e3a5f,#06b6d4)"><span class="bar-num">125</span></div></div></div>
+        <div class="bar-row"><span class="bar-label">Rajasthan Royals</span><div class="bar-track"><div class="bar-fill" style="width:79%;background:linear-gradient(90deg,#831843,#f43f5e)"><span class="bar-num">123</span></div></div></div>
+        <div class="bar-row"><span class="bar-label">Sunrisers Hyderabad</span><div class="bar-track"><div class="bar-fill" style="width:66%;background:linear-gradient(90deg,#78350f,#f97316)"><span class="bar-num">102</span></div></div></div>
+        <div class="bar-row"><span class="bar-label">Gujarat Titans</span><div class="bar-track"><div class="bar-fill" style="width:30%;background:linear-gradient(90deg,#14532d,#22c55e)"><span class="bar-num">47</span></div></div></div>
+        <div class="bar-row"><span class="bar-label">Lucknow Super Giants</span><div class="bar-track"><div class="bar-fill" style="width:22%;background:linear-gradient(90deg,#1e3a5f,#38bdf8)"><span class="bar-num">34</span></div></div></div>
+      </div>
+      <div class="insight">📌 <strong>Mumbai Indians lead with 155 wins</strong> — the most successful IPL franchise. CSK and MI together account for 303 of 1,218 decided matches (25%)</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">🎭 Match Result Types</div>
+      <div class="card-sub">Distribution of all 1,243 IPL match outcomes</div>
+      <div class="donut-wrap">
+        <svg class="donut-svg" width="120" height="120" xmlns="http://www.w3.org/2000/svg">
+          
+          
+          
+          
+          
+          <circle cx="60" cy="60" r="45" fill="none" stroke="#21262d" stroke-width="20"></circle>
+          
+          
+          <circle cx="60" cy="60" r="45" fill="none" stroke="#3b82f6" stroke-width="20" transform="rotate(-90 60 60)"></circle>
+          
+          <circle cx="60" cy="60" r="45" fill="none" stroke="#f97316" stroke-width="20" transform="rotate(-90 60 60)"></circle>
+          
+          <circle cx="60" cy="60" r="45" fill="none" stroke="#f59e0b" stroke-width="20" transform="rotate(-90 60 60)"></circle>
+          
+          <circle cx="60" cy="60" r="45" fill="none" stroke="#374151" stroke-width="20" transform="rotate(-90 60 60)"></circle>
+          <text x="60" y="58" fill="#f0f6fc" font-size="9" font-weight="800" text-anchor="middle">1,243</text>
+          <text x="60" y="68" fill="#8b949e" font-size="7" text-anchor="middle">Matches</text>
+        </svg>
+        <div class="legend">
+          <div class="leg-item"><div class="leg-dot" style="background:#3b82f6"></div>Won by Wickets — 660 (53.1%)</div>
+          <div class="leg-item"><div class="leg-dot" style="background:#f97316"></div>Won by Runs — 558 (44.9%)</div>
+          <div class="leg-item"><div class="leg-dot" style="background:#f59e0b"></div>Tie (Super Over) — 16 (1.3%)</div>
+          <div class="leg-item"><div class="leg-dot" style="background:#374151"></div>No Result — 9 (0.7%)</div>
+        </div>
+      </div>
+      <div class="insight">📌 <strong>Chasing teams win 53% of matches</strong> — batting second offers a clear strategic advantage</div>
+      <div style="margin-top:16px">
+        <div class="card-title">🎲 Toss Decision Split</div>
+        <div class="card-sub" style="margin-bottom:10px">825 field first vs 418 bat first</div>
+        <div class="donut-wrap">
+          <svg class="donut-svg" width="80" height="80" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="40" cy="40" r="30" fill="none" stroke="#21262d" stroke-width="14"></circle>
+            
+            <circle cx="40" cy="40" r="30" fill="none" stroke="#7c3aed" stroke-width="14" transform="rotate(-90 40 40)"></circle>
+            <circle cx="40" cy="40" r="30" fill="none" stroke="#f97316" stroke-width="14" transform="rotate(-90 40 40)"></circle>
+            <text x="40" y="43" fill="#f0f6fc" font-size="8" font-weight="700" text-anchor="middle">Toss</text>
+          </svg>
+          <div class="legend">
+            <div class="leg-item"><div class="leg-dot" style="background:#7c3aed"></div>Field First — 825 (66.4%)</div>
+            <div class="leg-item"><div class="leg-dot" style="background:#f97316"></div>Bat First — 418 (33.6%)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title">🏟️ Top Venues by Matches Hosted</div>
+      <div class="card-sub">Top 10 IPL venues — total matches hosted</div>
+      <div class="bar-h">
+        <div class="bar-row"><span class="bar-label-sm">Wankhede, Mumbai</span><div class="bar-track"><div class="bar-fill" style="width:100%;background:linear-gradient(90deg,#1e40af,#3b82f6)"><span class="bar-num">132</span></div></div></div>
+        <div class="bar-row"><span class="bar-label-sm">Eden Gardens, Kol</span><div class="bar-track"><div class="bar-fill" style="width:81%;background:linear-gradient(90deg,#4c1d95,#7c3aed)"><span class="bar-num">107</span></div></div></div>
+        <div class="bar-row"><span class="bar-label-sm">Arun Jaitley, Delhi</span><div class="bar-track"><div class="bar-fill" style="width:79%;background:linear-gradient(90deg,#1e3a5f,#06b6d4)"><span class="bar-num">104</span></div></div></div>
+        <div class="bar-row"><span class="bar-label-sm">Chinnaswamy, Blr</span><div class="bar-track"><div class="bar-fill" style="width:79%;background:linear-gradient(90deg,#7f1d1d,#ef4444)"><span class="bar-num">104</span></div></div></div>
+        <div class="bar-row"><span class="bar-label-sm">Chepauk, Chennai</span><div class="bar-track"><div class="bar-fill" style="width:74%;background:linear-gradient(90deg,#92400e,#f59e0b)"><span class="bar-num">98</span></div></div></div>
+        <div class="bar-row"><span class="bar-label-sm">RGISC, Hyderabad</span><div class="bar-track"><div class="bar-fill" style="width:68%;background:linear-gradient(90deg,#78350f,#f97316)"><span class="bar-num">90</span></div></div></div>
+        <div class="bar-row"><span class="bar-label-sm">SMS, Jaipur</span><div class="bar-track"><div class="bar-fill" style="width:52%;background:linear-gradient(90deg,#831843,#f43f5e)"><span class="bar-num">68</span></div></div></div>
+        <div class="bar-row"><span class="bar-label-sm">Narendra Modi, Ahm</span><div class="bar-track"><div class="bar-fill" style="width:40%;background:linear-gradient(90deg,#14532d,#22c55e)"><span class="bar-num">53</span></div></div></div>
+        <div class="bar-row"><span class="bar-label-sm">MCA, Pune</span><div class="bar-track"><div class="bar-fill" style="width:39%;background:linear-gradient(90deg,#1e3a5f,#38bdf8)"><span class="bar-num">51</span></div></div></div>
+        <div class="bar-row"><span class="bar-label-sm">Dubai Intl, Dubai</span><div class="bar-track"><div class="bar-fill" style="width:35%;background:linear-gradient(90deg,#374151,#9ca3af)"><span class="bar-num">46</span></div></div></div>
+      </div>
+      <div class="insight">📌 <strong>Wankhede Stadium is IPL's most-used venue</strong> with 132 matches — Mumbai's home advantage has been a key factor in MI's dominance</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📐 Average Runs Per Match Per Season</div>
+      <div class="card-sub">IPL scoring rate has risen 20% over 19 seasons</div>
+      <svg class="chart-svg" xmlns="http://www.w3.org/2000/svg">
+        
+        <line x1="30" y1="10" x2="30" y2="165" stroke="#21262d" stroke-width="1"></line>
+        <line x1="30" y1="165" x2="255" y2="165" stroke="#21262d" stroke-width="1"></line>
+        <line x1="30" y1="135" x2="255" y2="135" stroke="#21262d" stroke-width=".5"></line>
+        <line x1="30" y1="105" x2="255" y2="105" stroke="#21262d" stroke-width=".5"></line>
+        <line x1="30" y1="75" x2="255" y2="75" stroke="#21262d" stroke-width=".5"></line>
+        <line x1="30" y1="45" x2="255" y2="45" stroke="#21262d" stroke-width=".5"></line>
+        <text x="25" y="168" fill="#8b949e" font-size="7.5" text-anchor="end">280</text>
+        <text x="25" y="138" fill="#8b949e" font-size="7.5" text-anchor="end">305</text>
+        <text x="25" y="108" fill="#8b949e" font-size="7.5" text-anchor="end">330</text>
+        <text x="25" y="78" fill="#8b949e" font-size="7.5" text-anchor="end">355</text>
+        <text x="25" y="48" fill="#8b949e" font-size="7.5" text-anchor="end">372</text>
+        
+        
+        
+        <polyline points="30,139 42,160 55,135 67,157 80,145 92,151 105,133 117,137 130,135 142,131 155,117 167,123 180,123 192,138 205,120 217,105 230,86 242,93 255,84" fill="none" stroke="#06b6d4" stroke-width="2.5" stroke-linejoin="round"></polyline>
+        <polygon points="30,139 42,160 55,135 67,157 80,145 92,151 105,133 117,137 130,135 142,131 155,117 167,123 180,123 192,138 205,120 217,105 230,86 242,93 255,84 255,165 30,165" fill="#06b6d4" fill-opacity="0.08"></polygon>
+        <circle cx="30" cy="139" r="2.5" fill="#06b6d4"></circle>
+        <circle cx="42" cy="160" r="2.5" fill="#06b6d4"></circle>
+        <circle cx="55" cy="135" r="2.5" fill="#06b6d4"></circle>
+        <circle cx="67" cy="157" r="2.5" fill="#06b6d4"></circle>
+        <circle cx="80" cy="145" r="2.5" fill="#06b6d4"></circle>
+        <circle cx="92" cy="151" r="2.5" fill="#06b6d4"></circle>
+        <circle cx="105" cy="133" r="2.5" fill="#06b6d4"></circle>
+        <circle cx="117" cy="137" r="2.5" fill="#06b6d4"></circle>
+        <circle cx="130" cy="135" r="2.5" fill="#06b6d4"></circle>
+        <circle cx="142" cy="131" r="2.5" fill="#06b6d4"></circle>
+        <circle cx="155" cy="117" r="2.5" fill="#06b6d4"></circle>
+        <circle cx="167" cy="123" r="2.5" fill="#06b6d4"></circle>
+        <circle cx="180" cy="123" r="2.5" fill="#06b6d4"></circle>
+        <circle cx="192" cy="138" r="2.5" fill="#06b6d4"></circle>
+        <circle cx="205" cy="120" r="2.5" fill="#06b6d4"></circle>
+        <circle cx="217" cy="105" r="3.5" fill="#f97316"></circle>
+        <circle cx="230" cy="86" r="3.5" fill="#f97316"></circle>
+        <circle cx="242" cy="93" r="3.5" fill="#f97316"></circle>
+        <circle cx="255" cy="84" r="4" fill="#ef4444"></circle>
+        <text x="255" y="80" fill="#ef4444" font-size="8" text-anchor="end">370.95 ↑</text>
+        
+        <text x="30" y="178" fill="#8b949e" font-size="7" text-anchor="middle">08</text>
+        <text x="80" y="178" fill="#8b949e" font-size="7" text-anchor="middle">12</text>
+        <text x="130" y="178" fill="#8b949e" font-size="7" text-anchor="middle">16</text>
+        <text x="180" y="178" fill="#8b949e" font-size="7" text-anchor="middle">21</text>
+        <text x="255" y="178" fill="#8b949e" font-size="7" text-anchor="middle">26</text>
+      </svg>
+      <div class="insight">📌 <strong>2026 avg 370.95 runs/match</strong> vs 286 in 2009 — batting has become 29% more productive over IPL's history. 2018 was the first season to cross 330</div>
+    </div>
+  </div>
+
+  
+  <div class="card" style="margin-bottom:16px">
+    <div class="card-title">🌟 Player of the Match — Most Awards</div>
+    <div class="card-sub">Top performers earning Man of the Match across IPL history</div>
+    <div class="bar-h">
+      <div class="bar-row"><span class="bar-label">AB de Villiers</span><div class="bar-track"><div class="bar-fill" style="width:100%;background:linear-gradient(90deg,#7f1d1d,#ef4444)"><span class="bar-num">25</span></div></div></div>
+      <div class="bar-row"><span class="bar-label">CH Gayle</span><div class="bar-track"><div class="bar-fill" style="width:92%;background:linear-gradient(90deg,#7f1d1d,#ef4444)"><span class="bar-num">23</span></div></div></div>
+      <div class="bar-row"><span class="bar-label">V Kohli</span><div class="bar-track"><div class="bar-fill" style="width:92%;background:linear-gradient(90deg,#7f1d1d,#ef4444)"><span class="bar-num">23</span></div></div></div>
+      <div class="bar-row"><span class="bar-label">RG Sharma</span><div class="bar-track"><div class="bar-fill" style="width:80%;background:linear-gradient(90deg,#1e40af,#3b82f6)"><span class="bar-num">20</span></div></div></div>
+      <div class="bar-row"><span class="bar-label">SR Watson</span><div class="bar-track"><div class="bar-fill" style="width:72%;background:linear-gradient(90deg,#831843,#f43f5e)"><span class="bar-num">18</span></div></div></div>
+    </div>
+    <div class="insight" style="margin-top:8px">📌 <strong>AB de Villiers leads with 25 POTM awards</strong> — a reflection of his unmatched match-winning ability for RCB; Kohli and Gayle both earned 23</div>
+  </div>
+
+  <div style="text-align:center;border-top:1px solid #21262d;margin-top:20px;padding-top:12px;color:#484f58;font-size:11px">
+    Made with IBM Bob  ·  Data: IPL 2008–2026 · ipl_analytics.db (SQLite) · Super Overs excluded from scoring stats
+  </div>
+</div>
+</body>
+</html>
